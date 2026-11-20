@@ -84,6 +84,11 @@ jobs:
         if: steps.yarn-cache.outputs.cache-hit != 'true' # Over here!
         run: yarn install --frozen-lockfile --ignore-scripts
 
+      - name: yarn build
+        run: yarn build
+        env:
+          CI: true
+
       - name: pkg-pr-new - publish for testing purposes
         run: npx pkg-pr-new publish --compact --no-template
 
