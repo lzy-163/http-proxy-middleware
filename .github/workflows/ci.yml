@@ -15,7 +15,7 @@ jobs:
           node-version: 22.x
 
       - uses: actions/cache@v4
-        id: yarn-cache # use this to check for `cache-hit` (`steps.yarn-cache.outputs.cache-hit != 'true'`)
+        id: yarn-cache
         with:
           path: '**/node_modules'
           key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
@@ -23,7 +23,7 @@ jobs:
             ${{ runner.os }}-yarn-
 
       - name: yarn install
-        if: steps.yarn-cache.outputs.cache-hit != 'true' # Over here!
+        if: steps.yarn-cache.outputs.cache-hit != 'true'
         run: yarn install --frozen-lockfile --ignore-scripts
 
         env:
@@ -42,7 +42,7 @@ jobs:
           node-version: 22.x
 
       - uses: actions/cache@v4
-        id: yarn-cache # use this to check for `cache-hit` (`steps.yarn-cache.outputs.cache-hit != 'true'`)
+        id: yarn-cache
         with:
           path: '**/node_modules'
           key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
@@ -50,7 +50,7 @@ jobs:
             ${{ runner.os }}-yarn-
 
       - name: yarn install
-        if: steps.yarn-cache.outputs.cache-hit != 'true' # Over here!
+        if: steps.yarn-cache.outputs.cache-hit != 'true'
         run: yarn install --frozen-lockfile --ignore-scripts
 
       - name: yarn build
@@ -73,7 +73,7 @@ jobs:
           node-version: 22.x
 
       - uses: actions/cache@v4
-        id: yarn-cache # use this to check for `cache-hit` (`steps.yarn-cache.outputs.cache-hit != 'true'`)
+        id: yarn-cache
         with:
           path: '**/node_modules'
           key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
@@ -81,7 +81,7 @@ jobs:
             ${{ runner.os }}-yarn-
 
       - name: yarn install
-        if: steps.yarn-cache.outputs.cache-hit != 'true' # Over here!
+        if: steps.yarn-cache.outputs.cache-hit != 'true'
         run: yarn install --frozen-lockfile --ignore-scripts
 
       - name: pkg-pr-new - publish for testing purposes
@@ -104,7 +104,7 @@ jobs:
           node-version: 22.x
 
       - uses: actions/cache@v4
-        id: yarn-cache # use this to check for `cache-hit` (`steps.yarn-cache.outputs.cache-hit != 'true'`)
+        id: yarn-cache
         with:
           path: '**/node_modules'
           key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
@@ -112,7 +112,7 @@ jobs:
             ${{ runner.os }}-yarn-
 
       - name: yarn install
-        if: steps.yarn-cache.outputs.cache-hit != 'true' # Over here!
+        if: steps.yarn-cache.outputs.cache-hit != 'true'
         run: yarn install --frozen-lockfile --ignore-scripts
 
       - name: yarn lint
@@ -138,7 +138,7 @@ jobs:
           node-version: ${{ matrix.node-version }}
 
       - uses: actions/cache@v4
-        id: yarn-cache # use this to check for `cache-hit` (`steps.yarn-cache.outputs.cache-hit != 'true'`)
+        id: yarn-cache
         with:
           path: '**/node_modules'
           key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
@@ -146,7 +146,7 @@ jobs:
             ${{ runner.os }}-yarn-
 
       - name: yarn install
-        if: steps.yarn-cache.outputs.cache-hit != 'true' # Over here!
+        if: steps.yarn-cache.outputs.cache-hit != 'true'
         run: yarn install --frozen-lockfile --ignore-scripts
 
       - name: yarn test
@@ -168,7 +168,7 @@ jobs:
           node-version: 22.x
 
       - uses: actions/cache@v4
-        id: yarn-cache # use this to check for `cache-hit` (`steps.yarn-cache.outputs.cache-hit != 'true'`)
+        id: yarn-cache
         with:
           path: '**/node_modules'
           key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
@@ -176,7 +176,7 @@ jobs:
             ${{ runner.os }}-yarn-
 
       - name: yarn install
-        if: steps.yarn-cache.outputs.cache-hit != 'true' # Over here!
+        if: steps.yarn-cache.outputs.cache-hit != 'true'
         run: yarn install --frozen-lockfile --ignore-scripts
 
       - name: yarn coverage
@@ -194,38 +194,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: streetsidesoftware/cspell-action@v6
         with:
-          # Define glob patterns to filter the files to be checked. Use a new line between patterns to define multiple patterns.
-          # The default is to check ALL files that were changed in in the pull_request or push.
-          # Note: `ignorePaths` defined in cspell.json still apply.
-          # Example:
-          # files: |
-          #   **/*.{ts,js}
-          #   !dist/**/*.{ts,js}
-          #   # Hidden directories need an explicit .* to be included
-          #   .*/**/*.yml
-          #
-          # To not check hidden files, use:
-          # files: "**"
-          #
-          # Default: ALL files
           files: '**'
-
-          # The point in the directory tree to start spell checking.
-          # Default: .
           root: '.'
-
-          # Notification level to use with inline reporting of spelling errors.
-          # Allowed values are: warning, error, none
-          # Default: warning
           inline: error
-
-          # Determines if the action should be failed if any spelling issues are found.
-          # Allowed values are: true, false
-          # Default: true
           strict: true
-
-          # Limit the files checked to the ones in the pull request or push.
           incremental_files_only: false
-
-          # Path to `cspell.json`
           config: 'cspell.json'
