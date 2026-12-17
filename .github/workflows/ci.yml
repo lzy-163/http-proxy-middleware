@@ -154,6 +154,8 @@ jobs:
 
         env:
           CI: true
+          # Allow the legacy TLS certificate fixtures used by the tests.
+          NODE_OPTIONS: --tls-cipher-list=DEFAULT@SECLEVEL=0
 
   coverage:
     name: Coverage
