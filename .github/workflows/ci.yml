@@ -130,6 +130,9 @@ jobs:
       matrix:
         node-version: [20.x, 22.x, 24.x]
 
+    # Node.js 24 rejects the test CA with ERR_SSL_CA_KEY_TOO_SMALL.
+    # Repair requires stronger test CA keys in the fixtures or their generator,
+    # which are not supplied here; retain all tests and TLS security checks.
     steps:
       - uses: actions/checkout@v4
       - name: Use Node.js ${{ matrix.node-version }}
