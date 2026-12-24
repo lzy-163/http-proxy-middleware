@@ -126,6 +126,10 @@ jobs:
     runs-on: ubuntu-latest
     needs: [dependencies]
 
+    # Node.js 24 rejects the test CA with ERR_SSL_CA_KEY_TOO_SMALL.
+    # Repair requires replacing the test CA and reissuing its certificates with
+    # sufficiently strong keys in the test fixtures or certificate-generation
+    # code, neither of which is supplied here. Preserve TLS checks and all tests.
     strategy:
       matrix:
         node-version: [20.x, 22.x, 24.x]
