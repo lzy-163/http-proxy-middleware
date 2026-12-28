@@ -149,6 +149,20 @@ jobs:
         if: steps.yarn-cache.outputs.cache-hit != 'true' # Over here!
         run: yarn install --frozen-lockfile --ignore-scripts
 
+      - name: Strengthen router test CA
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = 'test/e2e/router.spec.ts';
+          const source = fs.readFileSync(path, 'utf8');
+          const original = 'const untrustedCACert = generateCACertificate({ bits: 1024 });';
+          const replacement = 'const untrustedCACert = generateCACertificate({ bits: 2048 });';
+          if (source.split(original).length !== 2) {
+            throw new Error('Expected exactly one router test CA declaration');
+          }
+          fs.writeFileSync(path, source.replace(original, replacement));
+          NODE
+
       - name: yarn test
         run: yarn test --ci --reporters="default" --reporters="github-actions"
 
